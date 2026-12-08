@@ -69,7 +69,7 @@ aside{padding:13px 15px;background:#eee9df;border-radius:13px;line-height:1.46;f
       <div class="casa-card-links"><a href="./dormitorio3/" aria-label="Ver espacio: Oficina y oficina pequeña">Ver espacio <span aria-hidden="true">↗</span></a><a href="./dormitorio3/#propuestas" aria-label="Ver propuesta: Oficina y oficina pequeña">Ver propuesta</a></div></div>
     </article>
     <article class="casa-card">
-      <a class="preview" href="./loft/#propuestas" aria-label="Ver render: Loft"><img loading="lazy" decoding="async" src="./renders/loft-propuesta.webp?v=sin-tv" alt="Caminadora, sauna y espacio abierto en el centro."></a>
+      <a class="preview" href="./loft/#propuestas" aria-label="Ver render: Loft"><img loading="lazy" decoding="async" src="./renders/loft-propuesta.webp?v=sin-alfombra" alt="Caminadora, sauna y espacio abierto en el centro."></a>
       <div><p class="casa-card-meta">04 <span>Piso 2</span></p><h3>Loft</h3><p>Caminadora, sauna y espacio abierto en el centro.</p>
       <div class="casa-card-links"><a href="./loft/" aria-label="Ver espacio: Loft">Ver espacio <span aria-hidden="true">↗</span></a><a href="./loft/#propuestas" aria-label="Ver propuesta: Loft">Ver propuesta</a></div></div>
     </article>
@@ -4110,7 +4110,6 @@ function buildUpperRooms(floor){
   for(let i=0;i<5;i++) box("Repisa de cubos",10.92,.02+.33*i,8.77,.38,.027,1.48,white);
   for(let i=0;i<4;i++)for(let j=0;j<4;j++)if((i+j)%4!==1)
     box("Cesto de tela",10.92,.145+.33*i,8.224+.365*j,.29,.234,.28,cream);
-  box("Tapete del loft",9.05,.015,8.05,1.52,.019,1.68,black);
   // Bath fixtures are symbols placed within the existing plan.
   function tub(n,x,z,w,d){
     box(n+" · panel exterior",x,.22,z,w,.42,d,white);
