@@ -26,7 +26,7 @@ aside{padding:13px 15px;background:#eee9df;border-radius:13px;line-height:1.46;f
 <nav class="casa-navigation" aria-label="Habitaciones"><a href="/casa/" data-nav-room="0">Casa completa</a><a href="/casa/dormitorio1/" data-nav-room="1">Dormitorio 1 · Suite</a><a href="/casa/dormitorio2/" data-nav-room="2">Dormitorio 2 · Gimnasio</a><a href="/casa/dormitorio3/" data-nav-room="3">Dormitorio 3 · Oficina</a><a href="/casa/dormitorio4/" data-nav-room="4">Dormitorio 4</a><a href="/casa/loft/" data-nav-room="5">Loft</a><a href="/casa/dormitorio1/vestidor/">Vestidor principal</a><a href="/casa/dormitorio1/bano/" data-nav-room="7">Baño de la suite</a><a href="/casa/bano-pasillo/" data-nav-room="6">Baño del pasillo</a></nav>
 <p id="gym-render-jump" class="gym-render-jump"><a href="#gym-renders">Ver los renders del gimnasio <span aria-hidden="true">↓</span></a></p>
 <div class="controls" aria-label="Controles del plano"><div class="group" aria-label="Piso" hidden><button data-floor="all" aria-pressed="true">Ambos pisos</button><button data-floor="0" aria-pressed="false">Piso 1</button><button data-floor="1" aria-pressed="false">Piso 2</button></div>
-<div class="group" aria-label="Detalle"><button id="d2-room" aria-pressed="false" disabled>Gimnasio</button><button id="d2-closet" aria-pressed="false" disabled>Clóset</button></div><div class="group" aria-label="Vista"><button data-view="iso" aria-pressed="true">Vista 3D</button><button data-view="plan" aria-pressed="false">Planta</button><button id="tag" aria-pressed="false">Etiquetas</button></div>
+<div class="group" aria-label="Detalle"><button id="d2-room" aria-pressed="false" disabled>Gimnasio</button><button id="d2-closet" aria-pressed="false" disabled>Clóset</button></div><div class="group" aria-label="Vista"><button data-view="iso" aria-pressed="true">Vista 3D</button><button data-view="plan" aria-pressed="false">Planta</button><button id="tag" aria-pressed="false">Etiquetas</button></div><div class="group" role="group" aria-label="Ángulos del gimnasio"><button data-gym-angle="tonal" aria-pressed="true" disabled>Tonal y espejo</button><button data-gym-angle="remo" aria-pressed="false" disabled>Remo y ventana</button></div>
 <div class="group" role="group" aria-label="Iluminación"><button data-gym-light="dia" aria-pressed="false" disabled>Día</button><button data-gym-light="noche" aria-pressed="true" disabled>Noche</button></div></div>
 <div id="stage" aria-label="Visor del plano 3D"><div id="labels" aria-hidden="true"></div><div class="zoom"><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="reset" aria-label="Restablecer vista">↺</button></div></div>
 <div class="hint"><a href="/casa/casa.html">Compras y medidas</a><a href="/casa/dormitorio1/vestidor/">Vestidor principal ↗</a><b id="status" role="status">Cargando el modelo…</b><span>Arrastra para girar. Usa + / − para acercarte.</span></div>
@@ -3891,7 +3891,7 @@ for(const button of gymLightButtons)button.addEventListener("click",()=>gymLight
 gymLighting(true);
 var Es=[],hi="all",vr="iso",Zu=29,yr=!1,Ku=[],ix=Uint8Array.from(atob(nx),s=>s.charCodeAt(0)),Fi=new I;function Al(){let s=Yn.clientWidth/Math.max(Yn.clientHeight,1),e=Zu*Math.max(1,1/s);Ct.left=-e*s/2,Ct.right=e*s/2,Ct.top=e/2,Ct.bottom=-e/2,Ct.updateProjectionMatrix(),Zn.setSize(Yn.clientWidth,Yn.clientHeight,!1)}const roomRoute=Number(document.body.dataset.space || location.pathname.match(/\/dormitorio([234])(?:\/|$)/)?.[1] || 0);
 const roomConfig={
-  2:{floor:1,name:"Dormitorio 2",sub:"Dormitorio 2 · 11′ × 11′",bounds:[4.645,8.082,-.065,3.495],aim:[6.33,.62,1.61],camera:[-5,8,-8],span:6.12},
+  2:{floor:1,name:"Dormitorio 2",sub:"Dormitorio 2 · 11′ × 11′",bounds:[4.645,8.082,-.065,3.495],aim:[6.33,.80,1.68],camera:[6,7.9,-8],span:6.25},
   3:{floor:1,name:"Dormitorio 3",sub:"Oficina · 11′ × 10′",bounds:[7.98,11.55,-.08,4.80],aim:[9.76,.68,2.35],camera:[3.4,9,8],span:6.05},
   4:{floor:0,name:"Dormitorio 4",sub:"Primer piso · 11′ × 12′",bounds:[-.08,3.575,-.065,3.644],aim:[1.78,.24,1.79],camera:[-5,8,7]},
   5:{floor:1,name:"Loft",sub:"Treadmill y zona de recuperación · 17′ × 16′",bounds:[6.24,11.61,6.30,11.26],aim:[9.03,.3,8.74],camera:[-5,8,-8],span:7.4},
@@ -3922,7 +3922,20 @@ function clipRoom(room){
   const [l,r,t,b]=room.bounds;
   return [new jt(new I(1,0,0),-l),new jt(new I(-1,0,0),r),new jt(new I(0,0,1),-t),new jt(new I(0,0,-1),b)];
 }
-let d2Focus=roomRoute===2?"room":"",d2ClosetModel=null;function Sr(){if(!Es.length)return;const room=activeRoom();let s=hi==="all"&&!room,e=vr==="plan",t=s&&e&&Yn.clientWidth/Yn.clientHeight<1.22;Es.forEach((r,o)=>{r.visible=d2Focus==="closet"?false:room?room.floor===o:s||+hi===o,r.position.set(s&&e&&!t?(o-.5)*13.5:0,s&&!e?o*5.7:0,t?(o-.5)*15.6:0)});let n=new I(5.7,s&&!e?2.72:0,7),i=e?new I(0,44,4e-4):new I(14,27,22);Zu=s&&e?t?33:18.5:s?20:16.4;Zn.clippingPlanes=roomRoute===3?[]:clipRoom(room);if(room){n.set(...room.aim);i.set(...(e?[0,44,.0004]:room.camera));Zu=room.span||5.4;}if(d2Focus==="closet"){n.set(0,1.06,0);i.set(...(e?[0,44,.0004]:[-5,2.8,6]));Zu=3.6;}d2ClosetModel.visible=d2Focus==="closet";for(const key of ["Clóset del gimnasio · en planta","Vestidor principal · en planta"]){const node=Es[1].getObjectByName(key);if(node)node.visible=!roomRoute&&!d2Focus;}for(const k of ["room","closet"])document.querySelector("#d2-"+k).setAttribute("aria-pressed",String(d2Focus===k));Ct.zoom=1,Ct.position.copy(n).add(i),gn.target.copy(n),gn.enableRotate=!e,gn.update(),Al();for(let r of document.querySelectorAll("[data-floor]"))r.setAttribute("aria-pressed",String(r.dataset.floor===hi));for(let r of document.querySelectorAll("[data-view]"))r.setAttribute("aria-pressed",String(r.dataset.view===vr));El.textContent=(d2Focus==="closet"?"Clóset · esquema de módulos":room?room.name+(room===roomConfig[2]?" · gimnasio":""):hi==="all"?"Ambos pisos":hi==="0"?"Primer piso":"Segundo piso")+" \xB7 "+(e?"Vista de planta":"Vista 3D")}
+let d2Focus=roomRoute===2?"room":"",d2ClosetModel=null,gymAngle="tonal",gymShell=[],gymOutline=[];
+const gymAngles=[...document.querySelectorAll('[data-gym-angle]')];
+for(const button of gymAngles)button.addEventListener("click",()=>{
+  gymAngle=button.dataset.gymAngle;d2Focus="room";vr="iso";Sr();
+});
+function gymCutaway(){
+  const top=vr==="plan",active=d2Focus==="room";
+  const near=[Ct.position.z>3.43,Ct.position.x<4.65,Ct.position.x>8.02,Ct.position.z<0];
+  for(let i=0;i<gymShell.length;i++){
+    gymShell[i].visible=active&&!top&&!near[i];
+    gymOutline[i].visible=active&&(top||near[i]);
+  }
+}
+function Sr(){if(!Es.length)return;const room=activeRoom();let s=hi==="all"&&!room,e=vr==="plan",t=s&&e&&Yn.clientWidth/Yn.clientHeight<1.22;Es.forEach((r,o)=>{r.visible=d2Focus==="closet"?false:room?room.floor===o:s||+hi===o,r.position.set(s&&e&&!t?(o-.5)*13.5:0,s&&!e?o*5.7:0,t?(o-.5)*15.6:0)});let n=new I(5.7,s&&!e?2.72:0,7),i=e?new I(0,44,4e-4):new I(14,27,22);Zu=s&&e?t?33:18.5:s?20:16.4;Zn.clippingPlanes=roomRoute===3?[]:clipRoom(room);if(room){n.set(...room.aim);i.set(...(e?[0,44,.0004]:roomRoute===2&&gymAngle==="remo"?[-6.3,7.5,8.0]:room.camera));Zu=room.span||5.4;}if(d2Focus==="closet"){n.set(0,1.06,0);i.set(...(e?[0,44,.0004]:[-5,2.8,6]));Zu=3.6;}d2ClosetModel.visible=d2Focus==="closet";for(const key of ["Clóset del gimnasio · en planta","Vestidor principal · en planta"]){const node=Es[1].getObjectByName(key);if(node)node.visible=!roomRoute&&!d2Focus;}for(const k of ["room","closet"])document.querySelector("#d2-"+k).setAttribute("aria-pressed",String(d2Focus===k));Ct.zoom=1,Ct.position.copy(n).add(i),gn.target.copy(n),gn.enableRotate=!e,gn.update(),gymCutaway(),Al();for(const button of gymAngles)button.setAttribute("aria-pressed",String(d2Focus==="room"&&!e&&button.dataset.gymAngle===gymAngle));for(let r of document.querySelectorAll("[data-floor]"))r.setAttribute("aria-pressed",String(r.dataset.floor===hi));for(let r of document.querySelectorAll("[data-view]"))r.setAttribute("aria-pressed",String(r.dataset.view===vr));El.textContent=(d2Focus==="closet"?"Clóset · esquema de módulos":room?room.name+(room===roomConfig[2]?" · gimnasio":""):hi==="all"?"Ambos pisos":hi==="0"?"Primer piso":"Segundo piso")+" \xB7 "+(e?"Vista de planta":"Vista 3D")}
 function d2Cub(g,n,x,y,z,w,h,d,color){
   const obj=new Tt(new rs(w,h,d),new Ei({color,roughness:.88}));
   obj.name=n;obj.position.set(x,y,z);g.add(obj);return obj;
@@ -4122,12 +4135,57 @@ function buildD2(floor){
   floor.traverse(o=>{if(o.userData.name==="Cama · dormitorio 2"||o===old)o.visible=false});
   const g=new cn;g.name="Dormitorio 2 · gimnasio";floor.add(g);
   const b=(...a)=>d2Cub(g,...a), black=0x222223, warm=0x8d6249;
+  // Isolate the gym from the house's low illustrative walls. Reuse the footprint
+  // and entry gap from the house plan, with the closet/window as seen in photos.
+  for(const child of floor.children)if(child!==g)child.visible=false;
+  const L=4.65,R=8.018,F=0,B=3.430,H=2.46,T=.115,toast=0xe0d5c6,coal=0x343233,trim=0xf1ebe0;
+  b("Base de roble", (L+R)/2,-.062,B/2,R-L,.12,B,0xc4b097);
+  const wood=[0xc7b39a,0xcab9a4,0xc3b094,0xc6b49d,0xccbaa1];
+  for(let z=0,j=0;z<B-.005;j++,z+=.16){
+    const d=Math.min(.158,B-z);
+    for(let x=L,k=0;x<R-.005;k++){
+      const w=Math.min(k===0?.35+(j%4)*.26:1.19,R-x);
+      b("Tabla de roble",x+w/2,-.002,z+d/2,w-.003,.01,d,wood[(j*3+k)%wood.length]);
+      x+=w;
+    }
+  }
+  const wall=(axis,c,segments,color,opening)=>{
+    const full=new cn, cut=new cn;g.add(full,cut);gymShell.push(full);gymOutline.push(cut);
+    const box=(parent,n,a,b,y,h,finish,depth=T,shift=0)=>{
+      const vals=axis==="x"?[(a+b)/2,y,c+shift,b-a,h,depth]:[c+shift,y,(a+b)/2,depth,h,b-a];
+      return d2Cub(parent,n,...vals,finish);
+    };
+    for(const [a,d] of segments){
+      box(full,"Paño de pared",a,d,H/2,H,color);
+      box(cut,"Pared cortada para ver el interior",a,d,.055,.11,color);
+    }
+    if(opening){
+      const [a,d,sill,top]=opening;
+      box(full,"Dintel",a,d,(H+top)/2,H-top,color);
+      if(sill){
+        box(full,"Antepecho",a,d,sill/2,sill,color);
+        box(full,"Cristal",a,d,(sill+top)/2,top-sill,0x385769,.034);
+        box(cut,"Antepecho en corte",a,d,.055,.11,color);
+        box(full,"Estor oscuro",a+.028,d-.028,(top+1.12)/2,top-1.12,0x343235,.026,.066);
+        box(full,"Travesaño",a,d,1.04,.038,trim,.051,.056);
+      }
+      for(const u of [a,d])box(full,"Marco",u-.025,u+.025,(sill+top)/2,top-sill+.06,trim,.15);
+      box(full,"Marco superior",a-.027,d+.027,top,.052,trim,.15);
+      if(sill)box(full,"Alféizar",a-.045,d+.045,sill,.06,trim,.18);
+    }
+    return full;
+  };
+  wall("x",B,[[L,7.2024],[7.7586,R]],coal,[7.2024,7.7586,0,2.04]);
+  wall("z",L,[[F,B]],toast);
+  wall("z",R,[[.65,B]],toast,[.03,.65,0,2.04]);
+  wall("x",F,[[L,5.0421],[5.91,R]],toast,[5.0421,5.91,.70,1.91]);
+
   // Keep the house footprint and existing openings; equipment locations are photo-based approximations.
   for(let i=0;i<4;i++)for(let j=0;j<4;j++)
     b("Loseta de ejercicio",5.08+i*.565,.019,.575+j*.565,.559,.029,.559,i===2&&j===1?0x303033:0x29292a);
-  b("Acento carbón",6.0,.435,3.357,2.57,.86,.082,0x343334);
-  for(const x of [5.08,5.88])for(let i=0;i<6;i++)
-    b("Listón de madera",x+i*.038,.46,3.292,.023,.9,.028,warm);
+  // Two full-height slat bands between the entrance and mirror wall.
+  for(const x of [5.08,6.26])for(let i=0;i<6;i++)
+    d2Cub(gymShell[0],"Listón de nogal",x+i*.038,1.225,3.358,.023,2.43,.028,warm);
   const finishGlow=(mesh,color,power)=>{
     mesh.material.emissive.setHex(color);gymGlow.push([mesh.material,power]);return mesh;
   };
@@ -4135,23 +4193,24 @@ function buildD2(floor){
     const light=new ar(color,0,distance,2);
     light.name=name;light.position.set(x,y,z);g.add(light);gymFixtures.push([light,power]);
   };
-  finishGlow(b("Difusor cálido vertical",6.005,.46,3.274,.012,.9,.01,0xffd099),0xffb573,1.45);
+  finishGlow(d2Cub(gymShell[0],"Difusor cálido vertical",5.064,1.225,3.336,.012,2.39,.013,0xffd099),0xffb573,1.45);
   castGlow("Luz indirecta del Tonal",5.89,1.47,2.87,0xffba83,14,4.2);
-  b("Tonal",5.61,.95,3.21,.57,1.31,.15,black);
-  b("Frente Tonal",5.61,1.01,3.126,.41,1.04,.02,0x10171d);
+  const tonal=(...a)=>d2Cub(gymShell[0],...a);
+  tonal("Tonal",5.61,.95,3.21,.57,1.31,.15,black);
+  tonal("Frente Tonal",5.61,1.01,3.126,.41,1.04,.02,0x10171d);
   for(const side of [-1,1]){
     const pivot=5.61+side*.30;
-    b("Tonal · pivote",pivot,.87,3.13,.115,.14,.16,0x343130);
-    const link=b("Tonal · brazo",pivot+side*.095,.75,3.083,.067,.28,.083,0x272729);
+    tonal("Tonal · pivote",pivot,.87,3.13,.115,.14,.16,0x343130);
+    const link=tonal("Tonal · brazo",pivot+side*.095,.75,3.083,.067,.28,.083,0x272729);
     link.rotation.z=side*.58;
-    b("Tonal · agarre",pivot+side*.17,.61,3.055,.10,.069,.075,0x131414);
+    tonal("Tonal · agarre",pivot+side*.17,.61,3.055,.10,.069,.075,0x131414);
   }
   b("Banco Tonal",5.62,.47,2.65,1.12,.092,.32,black);
   for(const x of [5.25,5.99])b("Pata del banco",x,.22,2.65,.082,.43,.22,black);
-  b("Espejo de entrenamiento",4.737,1.13,1.74,.035,1.02,1.53,0xabb6b9);
-  for(const z of [1.246,1.74,2.234])b("Junta de espejo",4.757,1.13,z,.005,1.02,.008,0x6b7b83);
-  b("Espejo junto a ventana",5.85,.77,.19,.54,1.49,.036,0xadb6b9);
-  b("Estor oscuro de ventana",5.476,.85,.073,.84,.67,.027,0x343235);
+  const mirror=(...a)=>d2Cub(gymShell[1],...a);
+  mirror("Marco del espejo",4.723,1.34,1.88,.032,1.02,1.55,0x7c7773);
+  mirror("Espejo de entrenamiento",4.742,1.34,1.88,.014,.98,1.51,0xb6c5cb);
+  finishGlow(mirror("Luz junto al espejo",4.736,1.34,2.673,.024,1.02,.012,0xffd4ac),0xffb573,.7);
   // Hydrow lies along the artwork wall, out of the training zone.
   b("Hydrow · riel",7.53,.23,2.18,.13,.095,1.95,0x48494d);
   b("Hydrow · carcasa",7.53,.31,1.29,.39,.40,.39,black);
@@ -4159,26 +4218,26 @@ function buildD2(floor){
   b("Hydrow · monitor",7.53,1.03,1.33,.41,.26,.047,black);
   const arm=b("Hydrow · brazo",7.53,.69,1.45,.072,.59,.06,black);arm.rotation.x=.32;
   for(const z of [1.32,3.06])b("Hydrow · apoyo",7.53,.085,z,.47,.09,.11,black);
-  b("Kimono · barra nogal",7.915,1.77,2.01,.035,.035,1.54,0x724731);
-  for(const z of [1.31,2.71])b("Kimono · tira cognac",7.923,1.816,z,.055,.14,.039,0xb67848);
-  b("Kimono · cuerpo",7.893,1.205,2.01,.041,1.055,.55,0x242122);
-  for(const side of [-1,1]){
-    b("Kimono · manga extendida",7.897,1.44,2.01+side*.464,.039,.53,.39,0x252223);
-    b("Kimono · detalle terracota",7.867,1.254,2.01+side*.51,.006,.028,.24,0x9a5140);
-    b("Kimono · orilla marfil",7.865,1.285,2.01+side*.51,.006,.013,.23,0xd0b394);
-    const lapel=b("Kimono · solapa",7.865,1.526,2.01+side*.062,.009,.36,.036,0x746255);
-    lapel.rotation.x=side*.35;
+  const artwork=(...a)=>d2Cub(gymShell[2],...a);
+  for(const [z,color] of [[1.55,0x963733],[2.201,0xaa453d]]){
+    artwork("Panel japonés · referencia",7.948,1.44,z,.025,.92,.50,color);
+    artwork("Remate negro del panel",7.933,1.006,z,.024,.04,.52,0x302226);
   }
-  b("Kimono · dobladillo",7.869,.701,2.01,.009,.051,.51,0x8d4c3d);
-  castGlow("Luz suave sobre el kimono",7.35,1.91,2.03,0xffceb0,12,3.4);
+  // The kimono replaces the lamp in the wall area beside the window, not the art behind the rower.
+  const k=(...a)=>d2Cub(gymShell[3],...a), x=6.97;
+  k("Kimono · barra nogal",x,1.85,.086,1.39,.035,.035,0x724731);
+  for(const a of [-1,1])k("Kimono · tira coñac",x+a*.63,1.898,.077,.036,.14,.055,0xb67848);
+  k("Kimono · cuerpo",x,1.285,.109,.48,1.055,.039,0x242122);
+  for(const a of [-1,1]){
+    k("Kimono · manga extendida",x+a*.405,1.52,.111,.343,.53,.038,0x252223);
+    k("Kimono · acento terracota",x+a*.45,1.334,.135,.21,.028,.008,0x9a5140);
+    const lapel=k("Kimono · solapa",x+a*.063,1.607,.136,.035,.36,.008,0x746255);
+    lapel.rotation.z=a*.35;
+  }
+  castGlow("Luz sobre el kimono",x,1.96,.57,0xffceb0,9,3.3);
   b("Panel de luz en soporte",5.15,.61,.63,.27,1.13,.10,0xf4f1eb);
   b("Base de panel de luz",5.15,.064,.63,.41,.08,.37,0xebded2);
-  b("Lámpara de pie",7.15,.71,.26,.024,1.4,.024,black);
-  finishGlow(b("Pantalla de lámpara",7.15,1.44,.26,.27,.15,.27,0xf0e9dd),0xffbf85,.78);
-  castGlow("Lámpara junto a ventana",7.15,1.41,.39,0xffc18d,12,4);
-  // Place only a doorway reference; the closet interior has an independent view so it does not overlap other rooms.
-  b("Clóset · marco superior orientativo",7.96,2.07,.47,.09,.07,.77,0xf4eee5);
-  for(const z of [.095,.845])b("Clóset · jamba orientativa",7.96,1.035,z,.09,2.07,.065,0xf4eee5);
+
 }
 function buildD2Closet(){
   const g=new cn;g.name="Interior del clóset · esquema";const b=(...a)=>d2Cub(g,...a),inch=.0254,h=93.125*inch,d=22.875*inch;
@@ -4293,5 +4352,5 @@ function makePrimaryCloset(){
 
  root.add(closet,garments,covers);return {root,garments,covers};
 }
-new ya().parse(ix.buffer,"",s=>{if(Mr.add(s.scene),Es=[s.scene.getObjectByName("FLOOR1"),s.scene.getObjectByName("FLOOR2")],Es.some(t=>!t)){El.textContent="No se pudieron cargar ambos pisos.";return}for(let t=0;t<Wu.length;t++)for(let n of Wu[t]){let i=document.createElement("div");i.className="room";let r=document.createElement("b");if(r.textContent=n.text,i.append(r),n.dims){let o=document.createElement("small");o.textContent=n.dims,i.append(o)}Xu.append(i),Ku.push({el:i,i:t,r:n})}buildD2(Es[1]);buildUpperRooms(Es[1]);d2ClosetModel=buildD2Closet();Mr.add(d2ClosetModel);const gymInHouse=buildD2Closet();gymInHouse.name="Clóset del gimnasio · en planta";gymInHouse.visible=true;gymInHouse.position.set(8.85,0,.78);gymInHouse.rotation.y=-Math.PI/2;gymInHouse.scale.set(.66,.36,.66);Es[1].add(gymInHouse);const primaryInHouse=makePrimaryCloset();primaryInHouse.root.name="Vestidor principal · en planta";primaryInHouse.root.position.set(4.43,0,5.43);primaryInHouse.root.rotation.y=Math.PI;primaryInHouse.root.scale.set(.91,.42,.75);primaryInHouse.covers.visible=false;Es[1].add(primaryInHouse.root);document.querySelector("#d2-room").disabled=false;document.querySelector("#d2-closet").disabled=false;let e=new si({color:8549479,transparent:!0,opacity:.34});s.scene.traverse(t=>{if(t.isMesh&&/^(Muro|Losa|Garaje|Escalón)/.test(t.name)){let n=new Ti(new Qs(t.geometry,24),e);t.add(n)}}),gymLighting(Yn.dataset.lighting==="noche"),gymLightButtons.forEach(button=>button.disabled=false),Yn.dataset.ready="true",Sr()},s=>{El.textContent="No se pudo abrir el modelo.",console.error(s)});document.querySelectorAll("[data-floor]").forEach(s=>s.onclick=()=>{if(!roomRoute){d2Focus="",hi=s.dataset.floor,Sr()}});document.querySelectorAll("[data-view]").forEach(s=>s.onclick=()=>{vr=s.dataset.view,Sr()});for(const k of ["room","closet"])document.querySelector("#d2-"+k).onclick=()=>{hi="1";d2Focus=k;Sr()};document.querySelector("#reset").onclick=Sr;document.querySelector("#plus").onclick=()=>{Ct.zoom=Math.min(gn.maxZoom,Ct.zoom*1.16),Ct.updateProjectionMatrix()};document.querySelector("#minus").onclick=()=>{Ct.zoom=Math.max(gn.minZoom,Ct.zoom/1.16),Ct.updateProjectionMatrix()};document.querySelector("#tag").onclick=s=>{yr=!yr,Xu.hidden=!yr,s.currentTarget.setAttribute("aria-pressed",String(yr))};new ResizeObserver(()=>{hi==="all"&&vr==="plan"?Sr():Al()}).observe(Yn);function Ju(){gn.update(),Zn.render(Mr,Ct);for(let{el:s,i:e,r:t}of Ku){const room=activeRoom();let n=yr&&(room?t.text.startsWith(room.name):!d2Focus)&&Es[e]?.visible&&(room||hi!=="all"||vr==="plan");if(s.hidden=!n,!!n){if(Fi.set(t.x,.025,-t.y),Es[e].localToWorld(Fi),Fi.project(Ct),Math.abs(Fi.x)>1||Math.abs(Fi.y)>1){s.hidden=!0;continue}s.style.left=50+Fi.x*50+"%",s.style.top=50-Fi.y*50+"%"}}requestAnimationFrame(Ju)}Al();Ju();})();
+new ya().parse(ix.buffer,"",s=>{if(Mr.add(s.scene),Es=[s.scene.getObjectByName("FLOOR1"),s.scene.getObjectByName("FLOOR2")],Es.some(t=>!t)){El.textContent="No se pudieron cargar ambos pisos.";return}for(let t=0;t<Wu.length;t++)for(let n of Wu[t]){let i=document.createElement("div");i.className="room";let r=document.createElement("b");if(r.textContent=n.text,i.append(r),n.dims){let o=document.createElement("small");o.textContent=n.dims,i.append(o)}Xu.append(i),Ku.push({el:i,i:t,r:n})}buildD2(Es[1]);d2ClosetModel=buildD2Closet();Mr.add(d2ClosetModel);const gymInHouse=buildD2Closet();gymInHouse.name="Clóset del gimnasio · en planta";gymInHouse.visible=true;gymInHouse.position.set(8.85,0,.78);gymInHouse.rotation.y=-Math.PI/2;gymInHouse.scale.set(.66,.36,.66);Es[1].add(gymInHouse);const primaryInHouse=makePrimaryCloset();primaryInHouse.root.name="Vestidor principal · en planta";primaryInHouse.root.position.set(4.43,0,5.43);primaryInHouse.root.rotation.y=Math.PI;primaryInHouse.root.scale.set(.91,.42,.75);primaryInHouse.covers.visible=false;Es[1].add(primaryInHouse.root);document.querySelector("#d2-room").disabled=false;document.querySelector("#d2-closet").disabled=false;let e=new si({color:8549479,transparent:!0,opacity:.34});s.scene.traverse(t=>{if(t.isMesh&&/^(Muro|Losa|Garaje|Escalón)/.test(t.name)){let n=new Ti(new Qs(t.geometry,24),e);t.add(n)}}),gymLighting(Yn.dataset.lighting==="noche"),[...gymLightButtons,...gymAngles].forEach(button=>button.disabled=false),Yn.dataset.ready="true",Sr()},s=>{El.textContent="No se pudo abrir el modelo.",console.error(s)});document.querySelectorAll("[data-floor]").forEach(s=>s.onclick=()=>{if(!roomRoute){d2Focus="",hi=s.dataset.floor,Sr()}});document.querySelectorAll("[data-view]").forEach(s=>s.onclick=()=>{vr=s.dataset.view,Sr()});for(const k of ["room","closet"])document.querySelector("#d2-"+k).onclick=()=>{hi="1";d2Focus=k;Sr()};document.querySelector("#reset").onclick=Sr;document.querySelector("#plus").onclick=()=>{Ct.zoom=Math.min(gn.maxZoom,Ct.zoom*1.16),Ct.updateProjectionMatrix()};document.querySelector("#minus").onclick=()=>{Ct.zoom=Math.max(gn.minZoom,Ct.zoom/1.16),Ct.updateProjectionMatrix()};document.querySelector("#tag").onclick=s=>{yr=!yr,Xu.hidden=!yr,s.currentTarget.setAttribute("aria-pressed",String(yr))};new ResizeObserver(()=>{hi==="all"&&vr==="plan"?Sr():Al()}).observe(Yn);function Ju(){gn.update();gymCutaway();Zn.render(Mr,Ct);for(let{el:s,i:e,r:t}of Ku){const room=activeRoom();let n=yr&&(room?t.text.startsWith(room.name):!d2Focus)&&Es[e]?.visible&&(room||hi!=="all"||vr==="plan");if(s.hidden=!n,!!n){if(Fi.set(t.x,.025,-t.y),Es[e].localToWorld(Fi),Fi.project(Ct),Math.abs(Fi.x)>1||Math.abs(Fi.y)>1){s.hidden=!0;continue}s.style.left=50+Fi.x*50+"%",s.style.top=50-Fi.y*50+"%"}}requestAnimationFrame(Ju)}Al();Ju();})();
 </script></body></html>
