@@ -37,7 +37,7 @@ aside{padding:13px 15px;background:#eee9df;border-radius:13px;line-height:1.46;f
 <section class="casa-model" id="plano" aria-labelledby="casa-model-title">
   <div class="casa-section-title"><h2 id="casa-model-title">Plano de la casa</h2><p>Elige un piso o cambia a Planta para verlo desde arriba.</p></div>
 <p id="gym-render-jump" class="gym-render-jump" hidden><a href="#gym-renders">Ver los renders del gimnasio</a></p>
-<div class="controls" aria-label="Controles del plano"><div class="group" aria-label="Piso"><button data-floor="all" aria-pressed="true">Ambos pisos</button><button data-floor="0" aria-pressed="false">Piso 1</button><button data-floor="1" aria-pressed="false">Piso 2</button></div>
+<div class="controls" aria-label="Controles del plano"><div class="group" aria-label="Piso"><button data-floor="all" aria-pressed="true">Ambos pisos</button><button data-floor="0" aria-pressed="false">Piso 1</button><button data-floor="1" aria-pressed="false">Piso 2</button><button id="garage-view" aria-pressed="false" disabled>Garaje</button></div>
 <div class="group" aria-label="Detalle"><button id="d2-room" aria-pressed="false" disabled>Dormitorio 2</button><button id="d2-closet" aria-pressed="false" disabled>Clóset</button></div><div class="group" aria-label="Vista"><button data-view="iso" aria-pressed="true">Vista 3D</button><button data-view="plan" aria-pressed="false">Planta</button><button id="tag" aria-pressed="true">Etiquetas</button></div></div>
 <div id="stage" aria-label="Visor del plano 3D"><div id="labels" aria-hidden="true"></div><div class="zoom"><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="reset" aria-label="Restablecer vista">↺</button></div></div>
 <div class="hint"><a href="/casa/casa.html">Compras y medidas</a><a href="/casa/dormitorio1/vestidor/">Vestidor principal ↗</a><b id="status" role="status">Cargando el modelo…</b><span>Arrastra para girar. Usa + / − para acercarte.</span></div>
@@ -3954,7 +3954,9 @@ function clipRoom(room){
   const [l,r,t,b]=room.bounds;
   return [new jt(new I(1,0,0),-l),new jt(new I(-1,0,0),r),new jt(new I(0,0,1),-t),new jt(new I(0,0,-1),b)];
 }
-let d2Focus=roomRoute===2?"room":"",d2ClosetModel=null;function Sr(){if(!Es.length)return;const room=activeRoom();let s=hi==="all"&&!room,e=vr==="plan",t=s&&e&&Yn.clientWidth/Yn.clientHeight<1.22;Es.forEach((r,o)=>{r.visible=d2Focus==="closet"?false:room?room.floor===o:s||+hi===o,r.position.set(s&&e&&!t?(o-.5)*13.5:0,s&&!e?o*5.7:0,t?(o-.5)*15.6:0)});let n=new I(5.7,s&&!e?2.72:0,7),i=e?new I(0,44,4e-4):new I(14,27,22);Zu=s&&e?t?33:18.5:s?20:16.4;Zn.clippingPlanes=roomRoute===3?[]:clipRoom(room);if(room){n.set(...room.aim);i.set(...(e?[0,44,.0004]:room.camera));Zu=room.span||5.4;}if(d2Focus==="closet"){n.set(0,1.06,0);i.set(...(e?[0,44,.0004]:[-5,2.8,6]));Zu=3.6;}d2ClosetModel.visible=d2Focus==="closet";for(const key of ["Clóset del gimnasio · en planta","Vestidor principal · en planta"]){const node=Es[1].getObjectByName(key);if(node)node.visible=!roomRoute&&!d2Focus;}for(const k of ["room","closet"])document.querySelector("#d2-"+k).setAttribute("aria-pressed",String(d2Focus===k));Ct.zoom=1,Ct.position.copy(n).add(i),gn.target.copy(n),gn.enableRotate=!e,gn.update(),Al();for(let r of document.querySelectorAll("[data-floor]"))r.setAttribute("aria-pressed",String(r.dataset.floor===hi));for(let r of document.querySelectorAll("[data-view]"))r.setAttribute("aria-pressed",String(r.dataset.view===vr));El.textContent=(d2Focus==="closet"?"Clóset · esquema de módulos":room?room.name+(room===roomConfig[2]?" · gimnasio":""):hi==="all"?"Ambos pisos":hi==="0"?"Primer piso":"Segundo piso")+" \xB7 "+(e?"Vista de planta":"Vista 3D")}
+let d2Focus=roomRoute===2?"room":"",d2ClosetModel=null;let garageFocus=location.hash==="#garaje";
+if(garageFocus)hi="0";
+function Sr(){if(!Es.length)return;const room=activeRoom();let s=hi==="all"&&!room,e=vr==="plan",t=s&&e&&Yn.clientWidth/Yn.clientHeight<1.22;Es.forEach((r,o)=>{r.visible=d2Focus==="closet"?false:room?room.floor===o:s||+hi===o,r.position.set(s&&e&&!t?(o-.5)*13.5:0,s&&!e?o*5.7:0,t?(o-.5)*15.6:0)});let n=new I(5.7,s&&!e?2.72:0,7),i=e?new I(0,44,4e-4):new I(14,27,22);Zu=s&&e?t?33:18.5:s?20:16.4;Zn.clippingPlanes=roomRoute===3?[]:clipRoom(room);if(garageFocus){n.set(2.75,.2,11.25);i.set(...(e?[0,44,.0004]:[6,12,15]));Zu=7.1;}if(room){n.set(...room.aim);i.set(...(e?[0,44,.0004]:room.camera));Zu=room.span||5.4;}if(d2Focus==="closet"){n.set(0,1.06,0);i.set(...(e?[0,44,.0004]:[-5,2.8,6]));Zu=3.6;}d2ClosetModel.visible=d2Focus==="closet";for(const key of ["Clóset del gimnasio · en planta","Vestidor principal · en planta"]){const node=Es[1].getObjectByName(key);if(node)node.visible=!roomRoute&&!d2Focus;}for(const k of ["room","closet"])document.querySelector("#d2-"+k).setAttribute("aria-pressed",String(d2Focus===k));Ct.zoom=1,Ct.position.copy(n).add(i),gn.target.copy(n),gn.enableRotate=!e,gn.update(),Al();for(let r of document.querySelectorAll("[data-floor]"))r.setAttribute("aria-pressed",String(r.dataset.floor===hi));document.querySelector("#garage-view").setAttribute("aria-pressed",String(garageFocus));for(let r of document.querySelectorAll("[data-view]"))r.setAttribute("aria-pressed",String(r.dataset.view===vr));El.textContent=(garageFocus?"Garaje · Camaro RS":d2Focus==="closet"?"Clóset · esquema de módulos":room?room.name+(room===roomConfig[2]?" · gimnasio":""):hi==="all"?"Ambos pisos":hi==="0"?"Primer piso":"Segundo piso")+" \xB7 "+(e?"Vista de planta":"Vista 3D")}
 function d2Cub(g,n,x,y,z,w,h,d,color){
   const obj=new Tt(new rs(w,h,d),new Ei({color,roughness:.88}));
   obj.name=n;obj.position.set(x,y,z);g.add(obj);return obj;
@@ -4298,5 +4300,75 @@ function makePrimaryCloset(){
 
  root.add(closet,garments,covers);return {root,garments,covers};
 }
-new ya().parse(ix.buffer,"",s=>{if(Mr.add(s.scene),Es=[s.scene.getObjectByName("FLOOR1"),s.scene.getObjectByName("FLOOR2")],Es.some(t=>!t)){El.textContent="No se pudieron cargar ambos pisos.";return}for(let t=0;t<Wu.length;t++)for(let n of Wu[t]){let i=document.createElement("div");i.className="room";let r=document.createElement("b");if(r.textContent=n.text,i.append(r),n.dims){let o=document.createElement("small");o.textContent=n.dims,i.append(o)}Xu.append(i),Ku.push({el:i,i:t,r:n})}buildD2(Es[1]);buildUpperRooms(Es[1]);d2ClosetModel=buildD2Closet();Mr.add(d2ClosetModel);const gymInHouse=buildD2Closet();gymInHouse.name="Clóset del gimnasio · en planta";gymInHouse.visible=true;gymInHouse.position.set(8.85,0,.78);gymInHouse.rotation.y=-Math.PI/2;gymInHouse.scale.set(.66,.36,.66);Es[1].add(gymInHouse);const primaryInHouse=makePrimaryCloset();primaryInHouse.root.name="Vestidor principal · en planta";primaryInHouse.root.position.set(4.43,0,5.43);primaryInHouse.root.rotation.y=Math.PI;primaryInHouse.root.scale.set(.91,.42,.75);primaryInHouse.covers.visible=false;Es[1].add(primaryInHouse.root);document.querySelector("#d2-room").disabled=false;document.querySelector("#d2-closet").disabled=false;let e=new si({color:8549479,transparent:!0,opacity:.34});s.scene.traverse(t=>{if(t.isMesh&&/^(Muro|Losa|Garaje|Escalón)/.test(t.name)){let n=new Ti(new Qs(t.geometry,24),e);t.add(n)}}),Yn.dataset.ready="true",Sr()},s=>{El.textContent="No se pudo abrir el modelo.",console.error(s)});document.querySelectorAll("[data-floor]").forEach(s=>s.onclick=()=>{if(!roomRoute){d2Focus="",hi=s.dataset.floor,Sr()}});document.querySelectorAll("[data-view]").forEach(s=>s.onclick=()=>{vr=s.dataset.view,Sr()});for(const k of ["room","closet"])document.querySelector("#d2-"+k).onclick=()=>{hi="1";d2Focus=k;Sr()};document.querySelector("#reset").onclick=Sr;document.querySelector("#plus").onclick=()=>{Ct.zoom=Math.min(gn.maxZoom,Ct.zoom*1.16),Ct.updateProjectionMatrix()};document.querySelector("#minus").onclick=()=>{Ct.zoom=Math.max(gn.minZoom,Ct.zoom/1.16),Ct.updateProjectionMatrix()};document.querySelector("#tag").onclick=s=>{yr=!yr,Xu.hidden=!yr,s.currentTarget.setAttribute("aria-pressed",String(yr))};new ResizeObserver(()=>{hi==="all"&&vr==="plan"?Sr():Al()}).observe(Yn);function Ju(){gn.update(),Zn.render(Mr,Ct);for(let{el:s,i:e,r:t}of Ku){const room=activeRoom();let n=yr&&(room?t.text.startsWith(room.name):!d2Focus)&&Es[e]?.visible&&(room||hi!=="all"||vr==="plan");if(s.hidden=!n,!!n){if(Fi.set(t.x,.025,-t.y),Es[e].localToWorld(Fi),Fi.project(Ct),Math.abs(Fi.x)>1||Math.abs(Fi.y)>1){s.hidden=!0;continue}s.style.left=50+Fi.x*50+"%",s.style.top=50-Fi.y*50+"%"}}requestAnimationFrame(Ju)}Al();Ju();})();
+function addCamaro(floor){
+  const garage=floor.children.find(o=>/^Garaje.*losa/i.test(o.userData.name||o.name));
+  if(!garage)return;
+  const car=new cn;
+  car.name="Camaro RS · borgoña";
+  // Center in one bay of the measured slab; the exact parking spot is illustrative.
+  car.position.set(garage.position.x-1.33,garage.position.y+.011,garage.position.z);
+  floor.add(car);
+  const paint=new Ei({color:0x671a35,metalness:.34,roughness:.33,side:2});
+  const glass=new Ei({color:0x283646,metalness:.25,roughness:.22,side:2});
+  const tire=new Ei({color:0x202125,roughness:.9,side:2});
+  const rim=new Ei({color:0xbac0c6,metalness:.45,roughness:.39,side:2});
+  const grille=new Ei({color:0x15151a,roughness:.79});
+  const lamp=new Ei({color:0xd4e3ed,emissive:0x617685,emissiveIntensity:.38});
+  const tail=new Ei({color:0xca253d,emissive:0x84121e,emissiveIntensity:.52});
+  function mesh(name,vertices,indices,material){
+    const g=new zt();g.setAttribute("position",new Ft(vertices.flat(),3));g.setIndex(indices);g.computeVertexNormals();
+    const o=new Tt(g,material);o.name=name;car.add(o);return o;
+  }
+  function box(name,x,y,z,w,h,d,m){
+    const o=new Tt(new rs(w,h,d),m);o.name=name;o.position.set(x,y,z);car.add(o);return o;
+  }
+  // 2016 coupe silhouette: low nose, long hood, sloping windshield and short deck.
+  const stations=[[-2.39,.79,.89,.70],[-2.18,.91,.99,.82],[-1.65,.95,1.004,.87],[-.86,.93,.98,.84],[.02,.93,.985,.83],[.92,.96,1.005,.87],[1.75,.94,.974,.85],[2.25,.88,.85,.76],[2.39,.77,.71,.63]];
+  const v=stations.flatMap(([z,w,y,bevel])=>[
+    [-w*.88,.28,z],[-w,y-.21,z],[-bevel,y-.025,z],[-.48,y,z],[.48,y,z],[bevel,y-.025,z],[w,y-.21,z],[w*.88,.28,z]
+  ]);
+  const idx=[];
+  for(let i=0;i<stations.length-1;i++)for(let k=0;k<8;k++){const a=i*8+k,b=i*8+(k+1)%8;idx.push(a,b,b+8,a,b+8,a+8);}
+  for(let k=1;k<7;k++){const e=(stations.length-1)*8;idx.push(0,k+1,k,e,e+k,e+k+1);}
+  mesh("Carrocería coupe",v,idx,paint);
+  const cabin=[
+    [-.76,1.003,-1.65],[.76,1.003,-1.65],
+    [-.54,1.37,-.72],[.54,1.37,-.72],
+    [-.53,1.39,.19],[.53,1.39,.19],
+    [-.75,.988,.91],[.75,.988,.91]
+  ];
+  mesh("Parabrisas, luneta y ventanas laterales",cabin,[0,1,3,0,3,2,4,5,7,4,7,6,0,2,4,0,4,6,1,7,5,1,5,3],glass);
+  mesh("Techo borgoña",[[ -.555,1.368,-.754],[.555,1.368,-.754],[-.535,1.39,.235],[.535,1.39,.235],[-.49,1.415,-.64],[.49,1.415,-.64],[-.48,1.43,.12],[.48,1.43,.12]],[0,1,5,0,5,4,2,6,7,2,7,3,0,4,6,0,6,2,1,3,7,1,7,5,4,5,7,4,7,6],paint);
+  for(const side of [-1,1]){
+    mesh("Pilar lateral",[[side*.545,1.371,-.58],[side*.542,1.372,-.50],[side*.690,1.006,-.52],[side*.712,1.006,-.61]],[0,1,2,0,2,3],grille);
+    box("Espejo exterior",side*.953,1.00,.52,.21,.088,.20,paint);
+    box("Faro del Camaro",side*.59,.704,2.304,.30,.071,.122,lamp).rotation.y=side*.24;
+    box("Luces traseras",side*.53,.811,-2.387,.38,.09,.04,tail);
+    box("Escape",side*.65,.31,-2.393,.20,.05,.06,rim);
+    for(const z of [-1.46,1.35]){
+      const disc=(name,x,w,r,m)=>{
+        const a=[],f=[],n=24;
+        for(const xx of [x-w/2,x+w/2])for(let i=0;i<n;i++){const ang=i*2*Math.PI/n;a.push([xx,.343+r*Math.sin(ang),z+r*Math.cos(ang)]);}
+        for(let i=0;i<n;i++){const k=(i+1)%n;f.push(i,k,k+n,i,k+n,i+n);}
+        for(let i=1;i<n-1;i++)f.push(0,i+1,i,n,n+i,n+i+1);
+        mesh(name,a,f,m);
+      };
+      disc("Neumático",side*.887,.26,.343,tire);
+      disc("Aro",side*1.022,.018,.237,rim);
+      disc("Centro del aro",side*1.035,.012,.175,grille);
+      for(let i=0;i<5;i++){
+        const a=i*2*Math.PI/5;
+        box("Radio del aro",side*1.046,.343+Math.sin(a)*.104,z+Math.cos(a)*.104,.011,.028,.201,rim).rotation.x=-a;
+      }
+      disc("Cubo del aro",side*1.053,.012,.054,rim);
+    }
+  }
+  box("Parrilla superior",0,.69,2.392,.85,.11,.027,grille);
+  box("Toma de aire frontal",0,.462,2.393,1.18,.19,.04,grille);
+  box("Emblema",0,.692,2.411,.104,.029,.012,rim);
+  box("Alerón bajo",0,1.047,-2.078,1.57,.049,.21,paint);
+  for(const x of [-.55,.55])box("Soporte del alerón",x,1.007,-2.075,.085,.09,.09,paint);
+}
+
+new ya().parse(ix.buffer,"",s=>{if(Mr.add(s.scene),Es=[s.scene.getObjectByName("FLOOR1"),s.scene.getObjectByName("FLOOR2")],Es.some(t=>!t)){El.textContent="No se pudieron cargar ambos pisos.";return}for(let t=0;t<Wu.length;t++)for(let n of Wu[t]){let i=document.createElement("div");i.className="room";let r=document.createElement("b");if(r.textContent=n.text,i.append(r),n.dims){let o=document.createElement("small");o.textContent=n.dims,i.append(o)}Xu.append(i),Ku.push({el:i,i:t,r:n})}buildD2(Es[1]);buildUpperRooms(Es[1]);addCamaro(Es[0]);document.querySelector("#garage-view").disabled=false;d2ClosetModel=buildD2Closet();Mr.add(d2ClosetModel);const gymInHouse=buildD2Closet();gymInHouse.name="Clóset del gimnasio · en planta";gymInHouse.visible=true;gymInHouse.position.set(8.85,0,.78);gymInHouse.rotation.y=-Math.PI/2;gymInHouse.scale.set(.66,.36,.66);Es[1].add(gymInHouse);const primaryInHouse=makePrimaryCloset();primaryInHouse.root.name="Vestidor principal · en planta";primaryInHouse.root.position.set(4.43,0,5.43);primaryInHouse.root.rotation.y=Math.PI;primaryInHouse.root.scale.set(.91,.42,.75);primaryInHouse.covers.visible=false;Es[1].add(primaryInHouse.root);document.querySelector("#d2-room").disabled=false;document.querySelector("#d2-closet").disabled=false;let e=new si({color:8549479,transparent:!0,opacity:.34});s.scene.traverse(t=>{if(t.isMesh&&/^(Muro|Losa|Garaje|Escalón)/.test(t.name)){let n=new Ti(new Qs(t.geometry,24),e);t.add(n)}}),Yn.dataset.ready="true",Sr()},s=>{El.textContent="No se pudo abrir el modelo.",console.error(s)});document.querySelectorAll("[data-floor]").forEach(s=>s.onclick=()=>{if(!roomRoute){garageFocus=false;d2Focus="",hi=s.dataset.floor,Sr()}});document.querySelectorAll("[data-view]").forEach(s=>s.onclick=()=>{vr=s.dataset.view,Sr()});document.querySelector("#garage-view").onclick=()=>{garageFocus=true;hi="0";d2Focus="";Sr();};for(const k of ["room","closet"])document.querySelector("#d2-"+k).onclick=()=>{garageFocus=false;hi="1";d2Focus=k;Sr()};document.querySelector("#reset").onclick=Sr;document.querySelector("#plus").onclick=()=>{Ct.zoom=Math.min(gn.maxZoom,Ct.zoom*1.16),Ct.updateProjectionMatrix()};document.querySelector("#minus").onclick=()=>{Ct.zoom=Math.max(gn.minZoom,Ct.zoom/1.16),Ct.updateProjectionMatrix()};document.querySelector("#tag").onclick=s=>{yr=!yr,Xu.hidden=!yr,s.currentTarget.setAttribute("aria-pressed",String(yr))};new ResizeObserver(()=>{hi==="all"&&vr==="plan"?Sr():Al()}).observe(Yn);function Ju(){gn.update(),Zn.render(Mr,Ct);for(let{el:s,i:e,r:t}of Ku){const room=activeRoom();let n=yr&&(room?t.text.startsWith(room.name):!d2Focus)&&Es[e]?.visible&&(room||hi!=="all"||vr==="plan");if(s.hidden=!n,!!n){if(Fi.set(t.x,.025,-t.y),Es[e].localToWorld(Fi),Fi.project(Ct),Math.abs(Fi.x)>1||Math.abs(Fi.y)>1){s.hidden=!0;continue}s.style.left=50+Fi.x*50+"%",s.style.top=50-Fi.y*50+"%"}}requestAnimationFrame(Ju)}Al();Ju();})();
 </script></body></html>
